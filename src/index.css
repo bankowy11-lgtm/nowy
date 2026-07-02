@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root {
+  --accent-rgb: 59, 130, 246;
+}
+
+/* ─── Base styles ────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-base text-ink-primary font-sans;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb) / 0.5);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #1E2A42 transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #1E2A42;
+    border-radius: 99px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #243050;
+  }
+}
+
+/* ─── Shimmer skeleton animation ─────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #1A2239 0%, #243050 50%, #1A2239 100%);
+  background-size: 400% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ─── ApexCharts dark theme overrides ────────────────────── */
+.apexcharts-tooltip {
+  background: #141B2D !important;
+  border: 1px solid #1E2A42 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  color: #F0F4FF !important;
+}
+
+.apexcharts-tooltip-title {
+  background: #0F1629 !important;
+  border-bottom: 1px solid #1E2A42 !important;
+  color: #8B9DC3 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+.apexcharts-xaxistooltip {
+  background: #141B2D !important;
+  border: 1px solid #1E2A42 !important;
+  color: #8B9DC3 !important;
+}
+
+/* ─── Selection ──────────────────────────────────────────── */
+::selection {
+  background: rgb(var(--accent-rgb) / 0.3);
+  color: #F0F4FF;
+}
